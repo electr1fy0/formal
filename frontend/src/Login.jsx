@@ -2,10 +2,12 @@ import { useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import "./Login.css";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -26,6 +28,7 @@ function Login() {
 
     if (res.ok) {
       const result = await res.json();
+      navigate("/protected");
       console.log(result);
     } else {
       console.log("login failed");

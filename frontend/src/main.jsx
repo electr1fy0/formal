@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./index.css";
 import Login from "./Login.jsx";
 import Register from "./Register";
+import Protected from "./Protected";
 
 const router = createBrowserRouter([
   // {
@@ -18,10 +19,10 @@ const router = createBrowserRouter([
     path: "/register",
     element: <Register />,
   },
-  // {
-  //   path: "/protected",
-  //   element: <Protected />,
-  // },
+  {
+    path: "/protected",
+    element: <Protected />,
+  },
 ]);
 
 createRoot(document.getElementById("root")).render(
